@@ -1,0 +1,23 @@
+services:
+  aws-emulator:
+    build: ./aws-emulator
+    user: "${UID_GID:-1000:1000}"
+    environment:
+      EMULATOR_TELEMETRY: "off"
+    ports:
+      - "127.0.0.1:9297:9297"
+    command: ["-p", "9297"]
+    volumes:
+      - ${HOME}/.aws/emulator/9297:/home/emulator/.aws/emulator/9297
+    mem_limit: 2g
+    memswap_limit: 2g
+  
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+  
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
