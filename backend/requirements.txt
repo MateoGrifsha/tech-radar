@@ -2,3 +2,4 @@ boto3==1.44.23
 fastapi==0.168.0
 uvicorn==0.56.0
 httpx==0.29.0
+uuid==14.0.3
